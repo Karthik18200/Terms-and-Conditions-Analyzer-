@@ -1,83 +1,129 @@
-# 🔍 T&C Analyzer — Chrome Extension + AI Backend
 
-Automatically extract and summarize complex **Terms and Conditions** using AI.  
-Built with a FastAPI backend + Chrome extension frontend for ease of use.
 
----
+# **T&C Analyzer – Intelligent Legal Text Summarization Tool**
 
-## 🚀 Features
-
-- 🧠 **AI-Powered Summarization** using Transformer models (`BART`, `DistilBART`, etc.)
-- ⚠️ **Risk Tagging** — Highlights clauses like data sharing, tracking, no refunds, etc.
-- 💡 **Click-to-Summarize** — Users highlight text manually before summarizing
-- ⚙️ **Chrome Extension** to run directly on any webpage
-- 🛡️ Built for future upgrades like reverse image search, credibility scoring, etc.
+**T&C Analyzer** is a Chrome extension paired with a FastAPI backend that helps users interpret lengthy Terms & Conditions documents.
+The system processes large blocks of legal text, generates clear summaries, and highlights clauses that may involve risks or sensitive conditions. It is designed to improve user awareness and simplify decision-making.
 
 ---
 
-## 🧩 Project Structure
+## **Key Capabilities**
 
-T-C-analyzer/
-├── backend/ # FastAPI backend with transformer model
-│ ├── model.py # Summarization logic, text cleaner, tagger
-│ ├── main.py # FastAPI server
-│ └── requirements.txt # Python dependencies
-├── extension/ # Chrome extension frontend
-│ ├── popup.html
-│ ├── popup.js
-│ ├── content.js
-│ ├── background.js
-│ └── manifest.json
-└── README.md # Project documentation
-## 🛠️ Installation
+* Automated summarization of extensive T&C content
+* Detection of potentially risky or privacy-related statements
+* Minimalistic and user-focused Chrome extension interface
+* Low-latency backend built using FastAPI
+* NLP transformer model for text understanding and risk identification
+* Supports long-form and unformatted input text
+* Smooth integration between frontend and backend
 
-### Backend (Python + FastAPI)
+---
 
-1. Clone the repo:
-   
-   git clone https://github.com/vamshir21/T-C-analyzer.git
-   cd T-C-analyzer/backend
+## **System Workflow**
 
-Create virtual environment:
-python -m venv myenv
-myenv\Scripts\activate   # On Windows
+```
+User → Chrome Extension → FastAPI Service → NLP Model → Response
+```
 
-Install dependencies:
+### **Extension**
+
+* Popup interface for entering or pasting text
+* Script to communicate with the backend
+* Built on Manifest V3
+
+### **Backend**
+
+* REST API endpoints using FastAPI
+* Transformer-based summarization and classification
+* Utility functions for text preprocessing
+* CORS enabled for extension communication
+
+---
+
+## **Directory Layout**
+
+```
+tandc-analyzer/
+│
+├── chrome-extension/
+│   ├── manifest.json
+│   ├── popup.html
+│   ├── popup.js
+│   └── styles.css
+│
+├── backend/
+│   ├── main.py
+│   ├── model.py
+│   ├── requirements.txt
+│   └── utils/
+│
+└── README.md
+```
+
+---
+
+## **Technology Used**
+
+### **Frontend**
+
+* HTML
+* CSS
+* JavaScript
+* Chrome Extension (MV3)
+
+### **Backend**
+
+* Python
+* FastAPI
+* Uvicorn
+* Transformers
+* Pydantic
+
+---
+
+## **Setup Instructions**
+
+### **Backend**
+
+```bash
+cd backend
 pip install -r requirements.txt
-
-Run FastAPI server:
 uvicorn main:app --reload
+```
 
-Chrome Extension
-Go to chrome://extensions/
-Enable Developer Mode
-Click Load Unpacked
-Select the /extension folder
+### **Chrome Extension**
 
-🧪 Usage
-Open any Terms & Conditions page
+1. Open Chrome and go to `chrome://extensions/`
+2. Turn on **Developer Mode**
+3. Select **Load Unpacked**
+4. Choose the `chrome-extension` directory
 
-Highlight the relevant section of text
+---
 
-Click the Summarize button in the extension
+## **Endpoints Provided**
 
-View AI summary and risk tags instantly
+### **POST /summarize**
 
-📌 To-Do (Planned Features)
- Add UI-based risk highlights
+Produces a concise summary from the provided T&C input.
 
- Support deepfake image detection
+### **POST /risk-analysis**
 
- Add source credibility scoring
+Highlights risk-related statements with explanations.
 
- Allow saving summaries to cloud
+---
 
- Option to fine-tune model on legal data
+## **Upcoming Improvements**
 
-🤖 Model Info
-Using facebook/bart-large-cnn for high-quality summarization.
-Supports long-form text split into chunks before processing.
+* Automatic scraping of visible webpage content
+* Exportable summary reports (PDF)
+* Context menu shortcut for quicker access
+* User workspace for saving previous analyses
 
-📄 License
-MIT License © 2025 Vamshi R. Yadav
+---
+
+## **Author**
+
+**Karthik C**
+Information Science Engineering Student
+Focused on **AI, backend system development, and cloud technologies**.
 
